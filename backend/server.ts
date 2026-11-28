@@ -26,7 +26,7 @@ mongoose
   .connect(MONGO_URI)
   .then(() =>
     server.listen(port, () => {
-      console.log("Connected to DB\nServer is listening on port ${port}");
+      console.log(`Connected to DB\nServer is listening on port ${port}`);
     }),
   )
   .catch((error) => console.log(error));
@@ -79,8 +79,38 @@ server.post("/data", async (request, response) => {
   try {
     await newArticle.save();
     response.status(201).send({
-      message: "the new item with id ${id} has been added successfully",
+      message: `the new item with id ${id} has been added successfully`,
     });
+  } catch (error) {
+    console.log(error);
+    response.status(500).send(error);
+  }
+});
+
+//DELETE route to delete one clothes article by id
+server.delete("/data/:id", async (request, response) => {
+  const id = Number(request.params.id); //because param will convert id to a string, we will have to reconvert it into a number
+  //to abide by the model schema
+  try {
+    await clothesItem.findOneAndDelete({ id });
+    response
+      .status(201)
+      .send({ message: `Item with id ${id} has been successfully deleted` });
+  } catch (error) {
+    console.log(error);
+    response.status(500).send(error);
+  }
+});
+
+//PATCH route to edit one clothes srticle by id
+server.patch("/data/:id", async (request, response) => {
+  const id = Number(request.params.id);
+  const clothesArticle = request.body;
+  try {
+    await clothesItem.findOneAndUpdate({ id }, { ...clothesArticle });
+    response
+      .status(201)
+      .send({ message: `Item with id ${id} has been successfully edited` });
   } catch (error) {
     console.log(error);
     response.status(500).send(error);

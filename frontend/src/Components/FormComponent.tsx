@@ -1,10 +1,5 @@
 import type { FormComponentProps } from "./ThriftHappensApp";
-import type {
-  Fit,
-  ClothingCategory,
-  ClothingSize,
-  ClothingCategory,
-} from "../data/data";
+import type { Fit, ClothingCategory, ClothingSize } from "../data/data";
 
 const fit: Fit[] = ["men", "women", "kids"];
 const clothingCategory: ClothingCategory[] = [
@@ -18,6 +13,7 @@ const clothingSize: ClothingSize[] = ["XS", "S", "M", "L", "XL", "XXL"];
 
 export default function FormComponent({
   clothesArticle,
+  responseMessage,
   handleOnSubmit,
   handleOnChange,
 }: FormComponentProps) {
@@ -86,7 +82,7 @@ export default function FormComponent({
           onChange={handleOnChange}
         ></textarea>
         <br />
-        <label htmlfor="size">Size: </label>
+        <label htmlFor="size">Size: </label>
         <select
           name="size"
           id="size"
@@ -119,6 +115,7 @@ export default function FormComponent({
         />
         <button>Submit</button>
       </form>
+      <p>{responseMessage}</p>
     </div>
   );
 }
